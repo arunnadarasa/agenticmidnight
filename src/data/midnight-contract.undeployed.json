@@ -1,0 +1,8 @@
+{
+  "network": "undeployed",
+  "address": "bb579628b461c0de76528e5ee7a85bef86aa90cf7b9956bd1893358aede99157",
+  "deployTx": "f9859cc146ed8bf0806a80f712c76e50df481c4145580e88ec4299b988514e53",
+  "deployedAt": "2026-07-24T19:19:56.887Z",
+  "privateStateId": "rebalance-dance-deployer",
+  "buyerPk": "a103f8fddfd91b81847cffd87193619570d3090529a5370943169edc1edd9f63"
+}

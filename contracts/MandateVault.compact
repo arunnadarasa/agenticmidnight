@@ -1,0 +1,40 @@
+// contracts/MandateVault.compact
+// AP2 CartMandate anchor for the agentic overlay.
+// Built during the Creative AI & Quantum Hackathon organised by StreetKode Fam
+// during Indian Krump Festival 14.
+pragma language_version 0.23;
+
+import CompactStandardLibrary;
+
+// Cart mandate anchors: (mandateHash, buyerAddress, sellerAddress, amount)
+export ledger anchored_count: Counter;
+export ledger last_mandate_hash: Bytes<32>;
+export ledger last_buyer: Bytes<32>;
+export ledger last_seller: Bytes<32>;
+export ledger last_amount: Uint<64>;
+
+witness buyerSecret(): Bytes<32>;
+
+constructor() {
+  anchored_count.increment(1);
+}
+
+// Anchor a signed CartMandate on-chain. Every write is disclosed intentionally.
+export circuit anchorMandate(
+  mandateHash: Bytes<32>,
+  buyer: Bytes<32>,
+  seller: Bytes<32>,
+  amount: Uint<64>,
+): [] {
+  // Bind the anchor to the buyer's private key (witness) to prove the buyer
+  // authorised THIS mandate, without revealing the key itself.
+  const sk = buyerSecret();
+  const pk = persistentHash<Vector<2, Bytes<32>>>([pad(32, "ap2:buyer:v1"), sk]);
+  assert(pk == buyer, "buyer signature invalid");
+
+  last_mandate_hash = disclose(mandateHash);
+  last_buyer = disclose(buyer);
+  last_seller = disclose(seller);
+  last_amount = disclose(amount);
+  anchored_count.increment(1);
+}

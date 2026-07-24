@@ -1,0 +1,30 @@
+# Canonical Midnight standalone stack — pinned tags per the Midnight Support Matrix.
+# https://docs.midnight.network/relnotes/support-matrix
+# NEVER use :latest.
+services:
+  proof-server:
+    image: midnightntwrk/proof-server:8.0.3
+    command: ["midnight-proof-server", "-v"]
+    ports: ["6300:6300"]
+
+  node:
+    image: midnightntwrk/midnight-node:0.22.5
+    environment:
+      CFG_PRESET: dev   # standalone dev chain, no partner-chain follower
+    ports: ["9944:9944"]
+
+  indexer:
+    image: midnightntwrk/indexer-standalone:4.0.2
+    depends_on: [node]
+    environment:
+      APP__INFRA__NODE__URL: ws://node:9944
+      # Required by indexer-standalone: hex-encoded secret (local-dev only).
+      # Matches midnight-local-dev/standalone.yml
+      APP__INFRA__SECRET: "303132333435363738393031323334353637383930313233343536373839303132"
+      # Required non-empty placeholder when SPO/Blockfrost features are unused.
+      APP__INFRA__SPO_NODE__BLOCKFROST_ID: local-dev-unused
+      APP__APPLICATION__NETWORK_ID: undeployed
+      APP__INFRA__STORAGE__PASSWORD: indexer
+      APP__INFRA__PUB_SUB__PASSWORD: indexer
+      APP__INFRA__LEDGER_STATE_STORAGE__PASSWORD: indexer
+    ports: ["8088:8088"]
