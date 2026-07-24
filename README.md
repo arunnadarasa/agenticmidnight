@@ -1,29 +1,21 @@
-# Welcome to your Lovable project
+# agenticmidnight
 
-This project was built with [Lovable](https://lovable.dev).
+Demo app for A2A and AP2 for Midnight on the undeployed network.
 
-## Build with Lovable
+Built with [Lovable](https://lovable.dev) (TanStack Start, TypeScript, React, Tailwind CSS).
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local Undeployed quickstart
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun scripts/midnight-standalone.mjs up
+bun scripts/midnight-standalone.mjs status
+VITE_NETWORK_ID=undeployed bun scripts/deploy-midnight.mjs
+bun run dev
 ```
 
-## Built with
+Session notes (successes, failures, what we'd do differently): see [`Cursor Input.md`](./Cursor%20Input.md).
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Lovable
+
+Open the project in the [Lovable editor](https://lovable.dev). Changes pushed to this repo sync back into Lovable — keep `main` in a working state and avoid rewriting published history.
